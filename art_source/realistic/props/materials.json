@@ -1,0 +1,151 @@
+{
+ "prop_cans0": {
+  "tex": "res://assets/props/cans0"
+ },
+ "prop_cans1": {
+  "tex": "res://assets/props/cans1"
+ },
+ "prop_cans2": {
+  "tex": "res://assets/props/cans2"
+ },
+ "prop_bin0": {
+  "tex": "res://assets/props/bin0"
+ },
+ "prop_bin1": {
+  "tex": "res://assets/props/bin1"
+ },
+ "prop_bin2": {
+  "tex": "res://assets/props/bin2"
+ },
+ "prop_ramp": {
+  "tex": "res://assets/props/ramp"
+ },
+ "prop_cucumber": {
+  "tex": "res://assets/props/cucumber"
+ },
+ "prop_wash0": {
+  "tex": "res://assets/props/wash0",
+  "double": true
+ },
+ "prop_wash1": {
+  "tex": "res://assets/props/wash1",
+  "double": true
+ },
+ "prop_wash2": {
+  "tex": "res://assets/props/wash2",
+  "double": true
+ },
+ "prop_van_side0": {
+  "a": "res://assets/props/van_side0_a.jpg",
+  "n": "res://assets/props/van_side_n.jpg",
+  "orm": "res://assets/props/van_side_orm.jpg"
+ },
+ "prop_van_rear0": {
+  "a": "res://assets/props/van_rear0_a.jpg",
+  "n": "res://assets/props/van_rear_n.jpg",
+  "orm": "res://assets/props/van_rear_orm.jpg"
+ },
+ "prop_van_side1": {
+  "a": "res://assets/props/van_side1_a.jpg",
+  "n": "res://assets/props/van_side_n.jpg",
+  "orm": "res://assets/props/van_side_orm.jpg"
+ },
+ "prop_van_rear1": {
+  "a": "res://assets/props/van_rear1_a.jpg",
+  "n": "res://assets/props/van_rear_n.jpg",
+  "orm": "res://assets/props/van_rear_orm.jpg"
+ },
+ "prop_van_side2": {
+  "a": "res://assets/props/van_side2_a.jpg",
+  "n": "res://assets/props/van_side_n.jpg",
+  "orm": "res://assets/props/van_side_orm.jpg"
+ },
+ "prop_van_rear2": {
+  "a": "res://assets/props/van_rear2_a.jpg",
+  "n": "res://assets/props/van_rear_n.jpg",
+  "orm": "res://assets/props/van_rear_orm.jpg"
+ },
+ "prop_van_side3": {
+  "a": "res://assets/props/van_side3_a.jpg",
+  "n": "res://assets/props/van_side_n.jpg",
+  "orm": "res://assets/props/van_side_orm.jpg"
+ },
+ "prop_van_rear3": {
+  "a": "res://assets/props/van_rear3_a.jpg",
+  "n": "res://assets/props/van_rear_n.jpg",
+  "orm": "res://assets/props/van_rear_orm.jpg"
+ },
+ "prop_van_side": {
+  "a": "res://assets/props/van_side0_a.jpg",
+  "n": "res://assets/props/van_side_n.jpg",
+  "orm": "res://assets/props/van_side_orm.jpg"
+ },
+ "prop_van_rear": {
+  "a": "res://assets/props/van_rear0_a.jpg",
+  "n": "res://assets/props/van_rear_n.jpg",
+  "orm": "res://assets/props/van_rear_orm.jpg"
+ },
+ "prop_van_parts": {
+  "tex": "res://assets/props/van_parts",
+  "e": "res://assets/props/van_parts_e.jpg",
+  "emit": [
+   1,
+   1,
+   1
+  ],
+  "emit_energy": 0.55
+ },
+ "prop_fish": {
+  "a": "res://assets/props/fish_a.png",
+  "n": "res://assets/props/fish_n.jpg",
+  "orm": "res://assets/props/fish_orm.jpg",
+  "alpha": "scissor",
+  "double": true,
+  "e": "res://assets/props/fish_a.png",
+  "emit": [
+   1.0,
+   0.86,
+   0.66
+  ],
+  "emit_energy": 0.28
+ },
+ "prop_glass": {
+  "tint": [
+   0.75,
+   0.92,
+   1.0
+  ],
+  "rough": 0.04,
+  "metal": 0.0,
+  "alpha": "blend",
+  "opacity": 0.3,
+  "double": true
+ },
+ "prop_glass_edge": {
+  "tint": [
+   0.75,
+   1.0,
+   0.95
+  ],
+  "rough": 0.08,
+  "metal": 0.0,
+  "emit": [
+   0.45,
+   0.8,
+   0.78
+  ],
+  "emit_energy": 0.7,
+  "double": true
+ },
+ "prop_contact": {
+  "a": "res://assets/props/contact_a.png",
+  "tint": [
+   0,
+   0,
+   0
+  ],
+  "rough": 1.0,
+  "metal": 0.0,
+  "alpha": "blend"
+ }
+}

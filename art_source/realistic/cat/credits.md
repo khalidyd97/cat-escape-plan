@@ -1,0 +1,3 @@
+- "My Cat Modeled" by lilyjoyhanna, CC-BY 4.0 (https://creativecommons.org/licenses/by/4.0/), https://sketchfab.com/3d-models/28d33c1592e14d8b895d36a1e0dfaa5d . Changed: reshaped (chin, cheeks, larger eyes, ears and head), finer mesh, fewer triangles in the teeth, new eyes and whiskers, collar and bell added, skeleton and skin weights added, coat repainted as an orange tabby (the source textures supply part of the hair detail and the normal map).
+- waffle_pique_cotton (weave of the collar, in assets/tex) from Poly Haven, CC0, https://polyhaven.com/a/waffle_pique_cotton . Not changed.
+- Everything else (iris, coat pattern, hair shaders, animation) was made for this game.

@@ -1,0 +1,19 @@
+# Godot makes these again by itself
+.godot/
+build/
+*.tmp
+
+# old zip copies from before git
+backup/
+
+# the first small anime trial, not part of the game
+anime_test/
+
+# raw downloads: large, free to download again (see CREDITS.md)
+art_source/polyhaven/
+art_source/rocketbox/
+art_source/props/
+
+# video clips
+*.webm
+*.mp4

@@ -1,0 +1,10 @@
+{
+  "note": "One place for the light, used by Blender (baking) and by Godot (scripts/stage.gd). Directions are Godot's: x right, y up, -z is where the cat runs.",
+  "sun_from": [0.24, 0.42, -0.88],
+  "sun_colour": [1.0, 0.63, 0.36],
+  "sun_energy": 2.6,
+  "sky_turn": 0.625,
+  "panorama_rule": "in alley.hdr and sunset.hdr the picture column u (0..1) looks towards x = sin(2 pi u), z = -cos(2 pi u). u = 0 is straight ahead (-z)",
+  "sky_energy": 1.0,
+  "exposure": 1.15
+}

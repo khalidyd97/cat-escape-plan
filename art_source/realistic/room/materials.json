@@ -1,0 +1,14 @@
+{
+"room_tile": {"a": "res://assets/room/room_tile_a.jpg", "n": "res://assets/tex/long_white_tiles_n.jpg", "orm": "res://assets/tex/long_white_tiles_orm.jpg", "rough": 0.7, "metal": 0.0},
+"room_plaster": {"a": "res://assets/room/room_plaster_a.jpg", "n": "res://assets/tex/plastered_wall_04_n.jpg", "orm": "res://assets/tex/plastered_wall_04_orm.jpg", "metal": 0.0},
+"room_ceiling": {"a": "res://assets/room/room_ceiling_a.jpg", "n": "res://assets/room/room_ceiling_n.jpg", "rough": 0.95, "metal": 0.0},
+"room_floor": {"tex": "res://assets/room/room_floor"},
+"room_mint": {"tint": [0.80, 1.0, 0.97], "tex": "res://assets/tex/blue_plaster_weathered"},
+"room_steel": {"tex": "res://assets/room/room_steel"},
+"room_fabric": {"n": "res://assets/tex/waffle_pique_cotton_n.jpg", "orm": "res://assets/tex/waffle_pique_cotton_orm.jpg", "tint": [0.36, 0.62, 0.66], "metal": 0.0},
+"room_kit": {"tex": "res://assets/room/room_kit"},
+"room_print": {"tex": "res://assets/room/room_print"},
+"room_glow": {"tex": "res://assets/room/room_print", "e": "res://assets/room/room_print_a.jpg", "emit_energy": 2.4},
+"room_glass": {"tint": [0.82, 0.92, 0.92], "alpha": "blend", "opacity": 0.16, "rough": 0.06, "metal": 0.0},
+"room_window": {"a": "res://assets/room/room_window_a.png", "orm": "res://assets/room/room_window_orm.jpg", "alpha": "blend", "opacity": 1.0, "metal": 0.0, "double": true}
+}

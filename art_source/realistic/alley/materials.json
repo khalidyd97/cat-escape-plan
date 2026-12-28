@@ -1,0 +1,149 @@
+{
+ "al_brick": {
+  "tex": "res://assets/alley/brick",
+  "tint": [
+   0.8,
+   0.74,
+   0.72
+  ]
+ },
+ "al_soot": {
+  "tex": "res://assets/alley/brick",
+  "tint": [
+   0.62,
+   0.57,
+   0.56
+  ]
+ },
+ "al_red": {
+  "tex": "res://assets/tex/red_bricks_04",
+  "tint": [
+   0.76,
+   0.72,
+   0.78
+  ]
+ },
+ "al_factory": {
+  "tex": "res://assets/tex/factory_brick",
+  "tint": [
+   0.8,
+   0.76,
+   0.72
+  ]
+ },
+ "al_brown": {
+  "tex": "res://assets/tex/brick_wall_09",
+  "tint": [
+   0.86,
+   0.8,
+   0.76
+  ]
+ },
+ "al_multi": {
+  "tex": "res://assets/tex/brick_wall_001",
+  "tint": [
+   0.8,
+   0.76,
+   0.74
+  ]
+ },
+ "al_moss": {
+  "tex": "res://assets/tex/worn_mossy_plasterwall",
+  "tint": [
+   0.86,
+   0.82,
+   0.74
+  ]
+ },
+ "al_damaged": {
+  "tex": "res://assets/tex/damaged_plaster",
+  "tint": [
+   0.86,
+   0.82,
+   0.78
+  ]
+ },
+ "al_ochre": {
+  "tex": "res://assets/alley/plaster",
+  "tint": [
+   0.88,
+   0.98,
+   0.9
+  ]
+ },
+ "al_salmon": {
+  "tex": "res://assets/alley/plaster",
+  "tint": [
+   0.76,
+   0.78,
+   0.8
+  ]
+ },
+ "al_cream": {
+  "tex": "res://assets/tex/plastered_wall_04",
+  "tint": [
+   0.98,
+   0.88,
+   0.72
+  ]
+ },
+ "al_mint": {
+  "tex": "res://assets/tex/blue_plaster_weathered",
+  "tint": [
+   1.24,
+   1.22,
+   1.14
+  ]
+ },
+ "al_tiles": {
+  "tex": "res://assets/tex/long_white_tiles",
+  "tint": [
+   1,
+   1,
+   1
+  ]
+ },
+ "al_floor": {
+  "tex": "res://assets/tex/grey_tiles",
+  "tint": [
+   1,
+   1,
+   1
+  ]
+ },
+ "al_road": {
+  "tex": "res://assets/tex/cobblestone_pavement",
+  "tint": [
+   0.92,
+   0.9,
+   0.9
+  ],
+  "wet": 0.8
+ },
+ "al_pave": {
+  "tex": "res://assets/tex/concrete_pavement",
+  "tint": [
+   0.8,
+   0.79,
+   0.8
+  ],
+  "wet": 0.35
+ },
+ "al_kit": {
+  "tex": "res://assets/alley/kit"
+ },
+ "al_props": {
+  "tex": "res://assets/alley/props"
+ },
+ "al_glass": {
+  "a": "res://assets/alley/glass_a.jpg",
+  "e": "res://assets/alley/glass_e.jpg",
+  "emit": [
+   1,
+   1,
+   1
+  ],
+  "emit_energy": 3.0,
+  "rough": 0.1
+ }
+}

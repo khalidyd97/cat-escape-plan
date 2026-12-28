@@ -1,0 +1,10 @@
+{
+	"vet_coat": {"tex": "res://assets/vet/vet_body", "double": true},
+	"vet_cloth": {"tex": "res://assets/vet/vet_body"},
+	"vet_shoe": {"tex": "res://assets/vet/vet_body"},
+	"vet_hand": {"tex": "res://assets/vet/vet_body"},
+	"vet_steth": {"tex": "res://assets/vet/vet_steth"},
+	"vet_head": {"tex": "res://assets/vet/vet_head"},
+	"vet_mouth": {"a": "res://assets/vet/vet_head_a.jpg", "n": "res://assets/vet/vet_head_n.jpg", "rough": 0.35, "tint": [0.7, 0.62, 0.6]},
+	"vet_eye": {"a": "res://assets/vet/vet_head_a.jpg", "rough": 0.08, "tint": [0.92, 0.92, 0.92]}
+}
