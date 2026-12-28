@@ -15,16 +15,21 @@ concurrency:
 
 env:
   GODOT: 4.7.2-stable
+  LINUX_SHA: cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4
   GODOT_SHA: c58a24e31d720be9d62f60cb5627c4e695fb72f21b0cfe1bc9ccaa9a3b3ba63e
   TEMPLATES_SHA: f298490b8d44d934be425a5a65a51bf15f422428b229a06a6e11d9ffea248011
   APP: CatEscapePlan
 
 jobs:
-  ipa:
-    runs-on: macos-26
-    timeout-minutes: 30
+  # Godot squeezes every picture for the phone. That is slow, so a cheap Linux machine does it, and only when the art changed.
+  pictures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    outputs:
+      key: ${{ steps.key.outputs.key }}
     steps:
-      - name: Get the game (without the art sources)
+      - &game
+        name: Get the game (without the art sources)
         uses: actions/checkout@v7
         with:
           persist-credentials: false
@@ -33,6 +38,37 @@ jobs:
             /*
             !/art_source/
             !/pictures/
+      - id: key
+        run: echo "key=imported-$GODOT-${{ hashFiles('assets/**', 'icon.svg*', 'project.godot') }}" >> "$GITHUB_OUTPUT"
+      - id: kept
+        uses: actions/cache@v6
+        with:
+          path: .godot
+          key: ${{ steps.key.outputs.key }}
+      - name: Prepare the pictures and models
+        if: steps.kept.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/godot.zip" "https://github.com/godotengine/godot-builds/releases/download/$GODOT/Godot_v${GODOT}_linux.x86_64.zip"
+          echo "$LINUX_SHA  $RUNNER_TEMP/godot.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot"
+          "$RUNNER_TEMP/godot/Godot_v${GODOT}_linux.x86_64" --headless --path . --import > import.log 2>&1 || { tail -40 import.log; exit 1; }
+          if grep -E "SCRIPT ERROR|Parse Error" import.log; then exit 1; fi
+          rm import.log
+          du -sh .godot
+
+  ipa:
+    needs: pictures
+    runs-on: macos-26
+    timeout-minutes: 15
+    steps:
+      - *game
+      - name: Get the prepared pictures
+        uses: actions/cache/restore@v6
+        with:
+          path: .godot
+          key: ${{ needs.pictures.outputs.key }}
+          fail-on-cache-miss: true
 
       - name: Get Godot and its iPhone template
         run: |
