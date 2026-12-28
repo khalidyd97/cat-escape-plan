@@ -5,7 +5,7 @@ root = sys.argv[1] if len(sys.argv) > 1 else '.'
 n = 0
 for d, _, fs in os.walk(os.path.join(root, 'assets')):
     for f in fs:
-        if not f.lower().endswith(('.jpg', '.png', '.hdr', '.exr')): continue
+        if f.startswith('icon') or not f.lower().endswith(('.jpg', '.png', '.hdr', '.exr')): continue
         p = os.path.join(d, f) + '.import'
         hdr = f.endswith(('.hdr', '.exr'))
         want = {'compress/mode': '0' if re.match('cat|vet|shino|sky|contact', f) else '2', 'compress/hdr_compression': '1',

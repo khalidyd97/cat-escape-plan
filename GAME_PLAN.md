@@ -128,7 +128,7 @@ Feel rules:
 
 | Obstacle | In the alley | How to beat it | If you hit it |
 |---|---|---|---|
-| Low | Trash cans | Jump | Caught |
+| Low | Cardboard boxes | Jump | Caught |
 | High | Washing line with clothes | Slide | Caught |
 | Block | Dumpster | Change lane | Caught |
 | Van | Delivery van, some with a ramp | Go around, or run up and along the roof | Front: caught. Side: stumble |
@@ -162,6 +162,7 @@ Anime style since 28 December 2026. Rules, speeds and difficulty did not change.
 
 - **Paint:** photo textures are flattened into brush-like colours by `tools/paint.py`. Light falls in two tones with a hard edge and purple shade.
 - **Ink:** characters and obstacles have a dark outline. The scenery gets thin lines from a screen shader.
+- **Street (28 December 2026):** colourful cartoon houses and street things from KayKit City Builder Bits, on a plain road with lane lines, zebra crossings, light bulbs, washing lines and fire escapes. Some windows are lit. The clinic is mint, with green cross signs and the back door the chaser runs out of. `tools/street_paint.py` makes the colours, `tools/build_street.gd` builds the pieces. The older brick alley is in git and in `backup/old_street`; `tools/paint.py` would make its pictures again.
 - **Biscuit:** large drawn eyes with four moods: determined, shocked, dizzy, and sad with tears. His poses are held at 18 drawings per second. He slides flat with arms and legs stretched out fully. He stretches in jumps, leaps and lane changes, and squashes when he lands. Since 28 December 2026 he is an anime kitten with a round head, a small muzzle, cheek fluff, a red collar and a gold bell. His shape is made by `tools/build_kitten.py`; his colours and face are drawn in `shaders/kitten.gdshader`. He is also on the clinic posters and the LOST CAT posters in the alley (`tools/poster_cat.gd`, then `tools/posters.py`).
 - **Shino:** the clinic's helper and the chaser at first: long dark hair, blue bow, swinging hair and skirt, a small cat-sized cone. She only wants to help. The button "Chased by ..." on the start screen changes between her and Dr. Cone; the choice is saved. Both follow the same rules, so the game is equally hard.
 - **Dr. Cone:** mad scientist with wild purple hair and shining round glasses.
@@ -179,7 +180,7 @@ Anime style since 28 December 2026. Rules, speeds and difficulty did not change.
 | Break-out scene | `scripts/intro.gd` |
 | Biscuit: movement, then the anime look on top | `scripts/cat_motion.gd`, `scripts/player.gd` |
 | Random track and fair rules | `scripts/track.gd` |
-| Obstacle, fish, alley and vet room models | `scripts/models.gd`, `assets/models/`, `assets/art/` |
+| Obstacle, fish, street and vet room models | `scripts/models.gd`, `tools/build_street.gd`, `assets/models/`, `assets/art/` |
 | Sky, light, colours | `scripts/stage.gd`, `shaders/` |
 | Flying glass, dust, sparkles | `scripts/burst.gd` |
 | Dr. Cone: movement, then the anime look on top | `scripts/vet_motion.gd`, `scripts/chaser.gd` |

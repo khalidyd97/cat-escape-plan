@@ -603,7 +603,7 @@ func _stage_caught() -> void:
 func _how() -> String:
 	match sim.caught_by:
 		Rules.Type.LOW:
-			return "Trash cans"
+			return "Boxes"
 		Rules.Type.HIGH:
 			return "Washing line"
 		Rules.Type.BLOCK:

@@ -12,6 +12,7 @@ const WINDOW_Z := 5.0        # the clinic window is 5 m behind the landing spot
 const DOOR_S := 14.0         # the back door Dr. Cone uses
 
 const COOL := Color(0.56, 0.46, 0.74)
+const SHADE := Color(0.68, 0.57, 0.86)   # the shady side of the street
 const VAN := Color(0.62, 0.58, 0.86)
 
 static var _meshes := {}
@@ -88,6 +89,12 @@ static func _mesh(file: String, k := 0) -> Mesh:
 	var key := "%s/%d" % [file, k]
 	if _meshes.has(key):
 		return _meshes[key]
+	if ResourceLoader.exists("res://assets/models/street/%s.res" % file):
+		var s: ArrayMesh = load("res://assets/models/street/%s.res" % file)   # made by tools/build_street.gd
+		for i in s.get_surface_count():
+			s.surface_set_material(i, paint(s.surface_get_name(i)))
+		_meshes[key] = s
+		return s
 	var n := _scene(file)
 	var from: Mesh = (n as MeshInstance3D if n is MeshInstance3D else n.find_children("*", "MeshInstance3D", true, false)[0]).mesh
 	var m: Mesh = from.duplicate()
@@ -118,14 +125,6 @@ static func paint(name: String, k := 0) -> Material:
 
 static func _mix(name: String, k: int) -> Material:
 	match name:
-		"al_road": return Look.cel("road", 0.0, {"uv_scale": 1.5, "shade": Color(0.60, 0.50, 0.80)})
-		"al_glass": return Look.cel("", 0.0, {"tint": Color(0.10, 0.10, 0.20), "glow_paint": load("res://assets/art/glass_glow.png"), "glow": 1.1})
-		"al_soot": return Look.cel("brick", 0.0, {"tint": Color(0.75, 0.62, 0.72), "shade": COOL})
-		"al_salmon": return Look.cel("plaster", 0.0, {"tint": Color(1.0, 0.80, 0.78), "shade": COOL})
-		"al_ochre": return Look.cel("plaster", 0.0, {"tint": Color(1.0, 0.95, 0.72), "shade": COOL})
-		"al_pave": return Look.cel("pave", 0.0, {"tint": Color(0.95, 0.88, 0.98), "shade": COOL})
-		"al_props": return Look.cel("props", 0.0, {"shade": COOL, "thin": Vector4(0.2563, 0.8812, 0.2779, 0.9029)})
-		"al_floor": return Look.cel("room_floor", 0.0, {"shade": COOL})
 		"prop_van_side": return Look.cel("van_side%d" % k, 3.0, {"shade": VAN})
 		"prop_van_rear": return Look.cel("van_rear%d" % k, 3.0, {"shade": VAN})
 		"prop_van_parts": return Look.cel("van_parts", 2.0, {"shade": VAN})
@@ -138,9 +137,29 @@ static func _mix(name: String, k: int) -> Material:
 			var g := ShaderMaterial.new()
 			g.shader = load("res://shaders/glass.gdshader")
 			return g
+		# the street
+		"st_kit": return Look.cel("street", 0.0, {"shade": SHADE, "glow_paint": load("res://assets/art/street_glow.png"), "glow": 0.55})
+		"st_ink":
+			var ink := ShaderMaterial.new()
+			ink.shader = Look.INK
+			ink.set_shader_parameter("width", 2.4)
+			return ink
+		"st_props": return Look.cel("props", 1.6, {"shade": SHADE})
+		"st_road": return _plain(Color(0.60, 0.59, 0.70))
+		"st_patch": return _plain(Color(0.55, 0.54, 0.66))
+		"st_seam": return _plain(Color(0.46, 0.44, 0.57))
+		"st_line": return _plain(Color(0.98, 0.95, 0.88))
+		"st_kerb": return _plain(Color(0.95, 0.90, 0.92))
+		"st_pave": return _plain(Color(0.84, 0.78, 0.84))
+		"st_rope": return Look.cel("", 0.0, {"tint": Color(0.22, 0.17, 0.28), "shade": SHADE, "thin": Vector4(-1, -1, 2, 2)})
+		"st_bulb": return Look.cel("", 1.4, {"tint": Color(1.0, 0.86, 0.45), "shade": Color(1.25, 1.2, 1.1), "haze": 0.4})
 	if name.begins_with("prop_"):
 		return Look.cel(name.trim_prefix("prop_"), 3.0, {"shade": COOL})
-	return Look.cel(name.trim_prefix("al_"), 0.0, {"shade": COOL})
+	return Look.cel(name, 0.0, {"shade": COOL})
+
+
+static func _plain(tint: Color) -> Material:
+	return Look.cel("", 0.0, {"tint": tint, "shade": SHADE})
 
 
 # ---------------------------------------------------------------- the clinic room

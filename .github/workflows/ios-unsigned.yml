@@ -1,5 +1,5 @@
 # Builds the game for iPhone and iPad as an UNSIGNED .ipa.
-# Start it by hand: GitHub > Actions > "iPhone build (unsigned)" > Run workflow. The .ipa is at the bottom of the finished run.
+# Start it by hand: GitHub > Actions > "iPhone build (unsigned)" > Run workflow. The .ipa is then on the Releases page, under "iPhone test build".
 # An unsigned .ipa must be signed (AltStore, Sideloadly, an Apple developer account ...) before a phone will open it.
 name: iPhone build (unsigned)
 
@@ -59,6 +59,8 @@ jobs:
 
   ipa:
     needs: pictures
+    permissions:
+      contents: write
     runs-on: macos-26
     timeout-minutes: 15
     steps:
@@ -122,11 +124,12 @@ jobs:
           zip -qry "$APP-unsigned.ipa" Payload
           ls -la "$APP-unsigned.ipa"
 
+      # On the Releases page, because the account's storage for build files can be full. Each build replaces the last.
       - name: Keep the .ipa
-        uses: actions/upload-artifact@v7
-        with:
-          name: CatEscapePlan-unsigned-ipa
-          path: build/out/CatEscapePlan-unsigned.ipa
-          if-no-files-found: error
-          compression-level: 0
-          retention-days: 7
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release view iphone-test > /dev/null 2>&1 || gh release create iphone-test --prerelease --target "$GITHUB_SHA" --title "iPhone test build (unsigned)" --notes "Made by the unsigned iPhone build. It must be signed before an iPhone opens it."
+          gh release upload iphone-test "build/out/$APP-unsigned.ipa" --clobber
+          gh release edit iphone-test --notes "Unsigned: it must be signed before an iPhone opens it. Made from commit $GITHUB_SHA."
