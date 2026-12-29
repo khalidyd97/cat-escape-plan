@@ -14,6 +14,7 @@ const Sfx = preload("res://scripts/sfx.gd")
 const Fx = preload("res://scripts/fx.gd")
 const Ui = preload("res://scripts/ui.gd")
 const Save = preload("res://scripts/save.gd")
+const Cool = preload("res://scripts/cool.gd")
 
 enum State { TITLE, INTRO, RUN, CAUGHT, OVER }
 
@@ -30,6 +31,7 @@ var auto_pause := true
 var next_seed := 0               # 0 = random; tests set a fixed one
 
 var save := Save.new()
+var cool := Cool.new()
 var sfx: Sfx
 var ui: Ui
 var cat: Player
@@ -87,6 +89,10 @@ var _touch_used := true
 func _ready() -> void:
 	save.read()
 	Stage.build(self)
+	if cool.phone:
+		cool.calm(self)
+	cool.fit(get_viewport())
+	get_viewport().size_changed.connect(func() -> void: cool.fit(get_viewport()))
 	Models.warm_up()
 	world = Node3D.new()
 	add_child(world)
@@ -216,6 +222,7 @@ func set_paused(on: bool) -> void:
 	if on and state != State.RUN:
 		return
 	paused = on
+	cool.still(on)
 	ui.show_pause(on, save.sound)
 
 
@@ -298,6 +305,7 @@ func _unhandled_input(e: InputEvent) -> void:
 # ---------------------------------------------------------------- every frame
 
 func _process(delta: float) -> void:
+	cool.rest(paused or state == State.TITLE or state == State.OVER)
 	if paused:
 		return
 	var dt := minf(delta, 0.05)
@@ -419,7 +427,7 @@ func _chase(dt: float, v: float) -> void:
 		spot = Vector3(lerpf(door.x, spot.x, out), sin(out * PI) * 0.5, lerpf(door.z, spot.z, out * out))
 	vet.rotation.y = lerpf(PI / 2, 0.0, out)
 	vet.position = spot
-	vet.visible = _gap < 14.0
+	vet.visible = _gap < 9.0          # further back he is behind the camera
 
 
 ## Beside the cat's path if there is room, otherwise on the sidewalk.

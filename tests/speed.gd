@@ -6,6 +6,8 @@ extends "res://tests/bot.gd"
 func _init() -> void:
 	await open_game("speed", 7)
 	game.sfx.enabled = false
+	game.cool.on = false
+	Engine.max_fps = 0
 	game.start_run(false)
 	while game.state != game.State.RUN or game._control_in > 0.0:
 		await process_frame

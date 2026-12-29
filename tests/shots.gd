@@ -132,6 +132,7 @@ func _go(which: String) -> void:
 			await wait(1.4)
 			game.set_paused(true)
 			await wait(0.2)
+			OS.low_processor_usage_mode = false   # a paused game draws nothing new, and snap waits for a picture
 			await snap("o_4_pause")
 	print("shots done: ", which, " s=", snappedf(game.sim.runner.s, 0.1), " caught=", game.sim.caught)
 	close_game()

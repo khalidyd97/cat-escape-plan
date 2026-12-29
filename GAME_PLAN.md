@@ -194,6 +194,7 @@ Anime style since 28 December 2026. Rules, speeds and difficulty did not change.
 
 - The track is made in short pieces ahead of the cat and removed behind it, so the game can run forever.
 - Objects are reused instead of created again, which keeps it smooth on phones.
+- `scripts/cool.gd` keeps phones cool: 60 pictures per second while running, 30 on the start and result screens, none while paused; the 3D picture is 800 dots wide, with one shadow map and no soft glow. `tests/heat.gd` measures what each part costs. Add `-- --phone` to see the phone settings on a computer.
 - The rules are separate from the graphics, so tests can check many random tracks quickly.
 
 ---

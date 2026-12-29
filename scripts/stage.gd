@@ -22,6 +22,7 @@ static func build(parent: Node3D) -> void:
 	env.glow_hdr_threshold = 1.0
 	env.glow_bloom = 0.04
 	var we := WorldEnvironment.new()
+	we.name = "Sky"
 	we.environment = env
 	parent.add_child(we)
 
